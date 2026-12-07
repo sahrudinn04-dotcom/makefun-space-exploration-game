@@ -1,0 +1,92 @@
+/* Starfall Survey — HUD and overlays. System fonts only; nothing loads over
+   the network. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #01030a; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #d7ecff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+#stage {
+  position: relative;
+  width: min(1280px, 100vw);
+  aspect-ratio: 1280 / 800;
+  overflow: hidden;
+  background: #04060f;
+}
+#game { display: block; width: 100%; height: 100%; }
+.hidden { display: none !important; }
+
+#hud-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px;
+  background: linear-gradient(rgba(2,6,18,0.85), rgba(2,6,18,0));
+  pointer-events: none;
+  font-size: 14px;
+}
+.hud-group { display: flex; align-items: center; gap: 14px; }
+.hud-label { font-weight: 800; letter-spacing: 2px; color: #ffd27a; }
+#objective { color: #9fe2ff; font-weight: 600; letter-spacing: 0.5px; }
+.hud-stat { font-weight: 700; color: #e8f2ff; background: rgba(8,20,44,0.7); border: 1px solid rgba(140,190,255,0.35); padding: 4px 9px; border-radius: 4px; }
+.hud-stat.low { color: #ff9d9d; border-color: #ff6b6b; }
+#fuel-wrap {
+  position: relative; width: 190px; height: 22px;
+  background: rgba(8,20,44,0.8); border: 1px solid rgba(140,190,255,0.35); border-radius: 4px; overflow: hidden;
+}
+#fuel-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #2fae7d, #7dffb0); transition: width 0.15s linear; }
+#fuel-bar.low { background: linear-gradient(90deg, #c94f38, #ff9d6b); }
+#fuel-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.7); }
+
+#log-panel {
+  position: absolute; left: 14px; top: 58px; width: 330px;
+  background: rgba(4,10,24,0.72); border: 1px solid rgba(140,190,255,0.25);
+  border-radius: 6px; padding: 8px 10px; pointer-events: none;
+}
+#log-panel h2 { margin: 0 0 4px; font-size: 11px; letter-spacing: 2px; color: #8fb8dd; }
+#log-list { margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.45; }
+#log-list li { margin: 3px 0; color: #d7ecff; }
+#log-list .log-t { color: #ffd27a; font-weight: 700; margin-right: 6px; }
+
+#hud-bottom {
+  position: absolute; right: 14px; bottom: 12px;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+#minimap { border: 1px solid rgba(140,190,255,0.35); border-radius: 4px; }
+#hud-controls { display: flex; align-items: center; gap: 10px; }
+#scan-btn {
+  font: inherit; font-weight: 800; letter-spacing: 1px;
+  color: #04101f; background: #7dffb0; border: none; border-radius: 5px;
+  padding: 9px 16px; cursor: pointer;
+}
+#scan-btn:disabled { background: #3d5a4a; color: #9fb8a8; cursor: default; }
+#hint { font-size: 12.5px; color: #9fc6e8; background: rgba(4,10,24,0.6); padding: 4px 8px; border-radius: 4px; }
+
+.overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(2,5,16,0.78);
+  z-index: 5;
+}
+.panel {
+  width: 620px; max-width: 92%;
+  background: rgba(6,14,32,0.95); border: 1px solid #37c8e8; border-radius: 10px;
+  padding: 28px 34px; text-align: center;
+}
+.panel h1 { margin: 0 0 8px; font-size: 40px; letter-spacing: 4px; color: #ffd27a; }
+.panel h1.win { color: #7dffb0; }
+.panel h1.lose { color: #ff9d9d; }
+.panel .tagline { font-size: 16px; color: #9fe2ff; margin: 4px 0 14px; }
+.panel p { font-size: 14.5px; line-height: 1.55; color: #d7ecff; }
+.panel .controls { list-style: none; padding: 0; margin: 16px 0; font-size: 13.5px; line-height: 1.8; color: #cfe6ff; text-align: left; }
+.panel .fine { font-size: 12.5px; color: #8fb8dd; }
+.panel button {
+  font: inherit; font-size: 17px; font-weight: 800; letter-spacing: 2px;
+  color: #04101f; background: #ffd27a; border: none; border-radius: 6px;
+  padding: 13px 30px; cursor: pointer; margin-top: 6px;
+}
+#end-stats { font-size: 15px; }
+#end-stats b { color: #ffd27a; }

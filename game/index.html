@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Survey — Chart the Verdan Reach</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <header id="hud-top">
+    <div class="hud-group">
+      <span class="hud-label">STARFALL SURVEY</span>
+      <span id="objective">CHART ALL 8 WORLDS</span>
+    </div>
+    <div class="hud-group">
+      <div id="fuel-wrap"><div id="fuel-bar"></div><span id="fuel-text">FUEL 100%</span></div>
+      <span id="data-text" class="hud-stat">DATA 0</span>
+      <span id="charted-text" class="hud-stat">CHARTED 0/8</span>
+      <span id="time-text" class="hud-stat">T-10:00</span>
+    </div>
+  </header>
+
+  <aside id="log-panel">
+    <h2>SHIP'S LOG</h2>
+    <ul id="log-list"></ul>
+  </aside>
+
+  <div id="hud-bottom">
+    <canvas id="minimap" width="220" height="168"></canvas>
+    <div id="hud-controls">
+      <button id="scan-btn" type="button">SCAN&nbsp;&nbsp;[E]</button>
+      <span id="hint"></span>
+    </div>
+  </div>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <h1>STARFALL SURVEY</h1>
+      <p class="tagline">Chart the Verdan Reach — eight unmapped worlds, one surveyor, one tank of fuel.</p>
+      <p>Fly your survey ship across the sector. <b>Scan all 8 worlds</b>, then dock at <b>Meridian Station</b> to finish the mission. Fuel burns with every thrust — refuel at Meridian Station or the two fuel depots. The mission clock runs 10 minutes.</p>
+      <ul class="controls">
+        <li><b>W / ↑</b> thrust &nbsp;·&nbsp; <b>A / D</b> steer &nbsp;·&nbsp; <b>S</b> brake &nbsp;·&nbsp; <b>Shift</b> boost</li>
+        <li><b>E</b> or <b>SCAN</b> — scan a world in range &nbsp;·&nbsp; <b>Click</b> a planet to autopilot there</li>
+        <li><b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>R</b> restart</li>
+      </ul>
+      <button id="start-btn" type="button">LAUNCH SURVEY</button>
+      <p class="fine">A storm rages around Varn — it drinks fuel. Scan fast, leave faster.</p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel">
+      <h1>PAUSED</h1>
+      <p>The surveyor holds position. The Reach waits.</p>
+      <button id="resume-btn" type="button">RESUME</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="panel">
+      <h1 id="end-title">SECTOR CHARTED</h1>
+      <p id="end-stats"></p>
+      <button id="restart-btn" type="button">FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
